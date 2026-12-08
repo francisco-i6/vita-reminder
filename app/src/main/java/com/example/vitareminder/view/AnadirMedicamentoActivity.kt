@@ -38,17 +38,17 @@ class AnadirMedicamentoActivity : AppCompatActivity() {
         
         val continueButton: Button = findViewById(R.id.continueButton)
 
-        // --- CONFIGURACIÓN DE DESPLEGABLE TIPO ---
+        // configuracion desplegable tipo
         val tipos = arrayOf("Pastilla", "Jarabe", "Inyección", "Cápsula", "Gotas", "Pomada")
         val adapterTipo = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, tipos)
         typeAutoComplete.setAdapter(adapterTipo)
 
-        // --- CONFIGURACIÓN DE DESPLEGABLE DOSIS ---
+        // configuracion desplegable dosis
         val dosisOptions = arrayOf("1 unidad", "2 unidades", "5 ml", "10 ml", "1 aplicación", "500 mg", "1 gr")
         val adapterDosis = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, dosisOptions)
         doseAutoComplete.setAdapter(adapterDosis)
 
-        // --- CONFIGURACIÓN DE SELECTOR DE HORA (TIMEPICKER) ---
+        // configuracion desplegable timepicker
         scheduleEditText.setOnClickListener {
             val calendar = Calendar.getInstance()
             val hora = calendar.get(Calendar.HOUR_OF_DAY)
@@ -68,7 +68,7 @@ class AnadirMedicamentoActivity : AppCompatActivity() {
             val dosis = doseAutoComplete.text.toString().trim()
             val horario = scheduleEditText.text.toString().trim()
 
-            // Validación
+            // validacion
             if (nombre.isNotEmpty() && tipo.isNotEmpty() && dosis.isNotEmpty() && horario.isNotEmpty()) {
                 val nuevoMedicamento = Medicamento(nombre, tipo, dosis, horario)
                 val categories = intent.getStringArrayListExtra("CATEGORIES") ?: arrayListOf()

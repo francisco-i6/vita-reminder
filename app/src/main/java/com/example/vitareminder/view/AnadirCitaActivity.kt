@@ -59,7 +59,7 @@ class AnadirCitaActivity : AppCompatActivity(), AnadirCitaContract.View {
         
         continueButton = findViewById(R.id.continueButton)
 
-        // --- SELECTOR DE FECHA ---
+        // selector de fecha
         dateEditText.setOnClickListener {
             val calendar = Calendar.getInstance()
             val year = calendar.get(Calendar.YEAR)
@@ -73,7 +73,7 @@ class AnadirCitaActivity : AppCompatActivity(), AnadirCitaContract.View {
             datePickerDialog.show()
         }
 
-        // --- SELECTOR DE HORA ---
+        // selector de hora
         timeEditText.setOnClickListener {
             val calendar = Calendar.getInstance()
             val hour = calendar.get(Calendar.HOUR_OF_DAY)
@@ -86,7 +86,7 @@ class AnadirCitaActivity : AppCompatActivity(), AnadirCitaContract.View {
             timePickerDialog.show()
         }
 
-        // Recuperar datos previos
+        // recuperar datos previos
         medicamento = intent.getParcelableExtra("EXTRA_MEDICAMENTO")
         actividad = intent.getParcelableExtra("EXTRA_ACTIVIDAD")
 

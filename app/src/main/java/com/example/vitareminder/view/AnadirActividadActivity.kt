@@ -44,10 +44,10 @@ class AnadirActividadActivity : AppCompatActivity(), AnadirActividadContract.Vie
             insets
         }
 
-        // Inicializar lógica (presenter)
+
         logic = AnadirActividadActivityLogic(this)
 
-        // Bind UI
+        // bind ui
         nameInputLayout = findViewById(R.id.activityNameInputLayout)
         durationInputLayout = findViewById(R.id.activityDurationInputLayout)
         frequencyInputLayout = findViewById(R.id.activityFrequencyInputLayout)
@@ -57,7 +57,7 @@ class AnadirActividadActivity : AppCompatActivity(), AnadirActividadContract.Vie
         
         continueButton = findViewById(R.id.continueButton)
 
-        // --- CONFIGURACIÓN DE DESPLEGABLES ---
+        // desplegables
         val duraciones = arrayOf("15 min", "30 min", "45 min", "1 hora", "1.5 horas", "2 horas")
         val adapterDuracion = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, duraciones)
         durationAutoComplete.setAdapter(adapterDuracion)
@@ -66,7 +66,7 @@ class AnadirActividadActivity : AppCompatActivity(), AnadirActividadContract.Vie
         val adapterFrecuencia = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, frecuencias)
         frequencyAutoComplete.setAdapter(adapterFrecuencia)
 
-        // Recuperar datos previos
+        // recuperar datos previos
         categories = intent.getStringArrayListExtra("CATEGORIES") ?: arrayListOf()
         medicamento = intent.getParcelableExtra("EXTRA_MEDICAMENTO")
 

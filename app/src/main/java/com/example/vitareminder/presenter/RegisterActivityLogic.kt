@@ -3,7 +3,7 @@ package com.example.vitareminder.presenter
 import android.util.Patterns
 import com.example.vitareminder.contract.RegisterContract
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.userProfileChangeRequest
+import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.firestore.FirebaseFirestore
 
 class RegisterActivityLogic(
@@ -71,7 +71,9 @@ class RegisterActivityLogic(
                     return@addOnCompleteListener
                 }
 
-                val profileUpdates = userProfileChangeRequest { displayName = u }
+                val profileUpdates = UserProfileChangeRequest.Builder()
+                    .setDisplayName(u)
+                    .build()
 
                 user.updateProfile(profileUpdates)
                     .addOnCompleteListener {

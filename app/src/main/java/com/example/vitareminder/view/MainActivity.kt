@@ -25,7 +25,7 @@ class MainActivity : AppCompatActivity(), MainContract.View {
         auth = FirebaseAuth.getInstance()
         logic = MainActivityLogic(this, auth)
 
-        // Delegamos la decisión al logic
+        // delegar la decision al logic
         logic.onStart()
     }
 
